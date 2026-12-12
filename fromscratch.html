@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Compare five Utah ski resorts and find terrain that fits your next ski day.">
+    <title>Utah Ski Guide | Explore the Wasatch</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="wrap nav" aria-label="Main navigation">
+            <a class="brand" href="#top">Utah Ski Guide</a>
+            <div class="nav-links">
+                <a href="#comparison">Compare</a>
+                <a href="#ski-data">Ski data</a>
+                <a href="index.html">Professional site</a>
+                <a class="nav-finder" href="skiapp.html">Resort finder <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="wrap hero-content">
+                <p class="eyebrow">Wasatch Mountains · Utah</p>
+                <h1 id="hero-title">Explore Utah's Best Ski Resorts</h1>
+                <p>Find your next ski day, from steep Cottonwood Canyon bowls to night laps at Brighton.</p>
+                <a class="button" href="#resorts">Explore the Resorts <span aria-hidden="true">↓</span></a>
+            </div>
+        </section>
+
+        <section id="resorts" class="wrap section" aria-labelledby="resorts-title">
+            <div class="section-head">
+                <h2 id="resorts-title">Find your mountain</h2>
+                <p>Five Wasatch resorts, each with a different reason to click in.</p>
+            </div>
+            <div class="resort-grid">
+                <article class="resort-card" id="snowbird">
+                    <img src="assets/img/guide-snowbird.jpg" alt="Snow-covered terrain at Snowbird" loading="lazy">
+                    <div class="card-content">
+                        <p class="eyebrow">Little Cottonwood Canyon</p>
+                        <h3>Snowbird</h3>
+                        <p>The aerial tram climbs to Hidden Peak, with steep alpine terrain and open bowls for confident skiers and riders.</p>
+                        <p class="terrain">Steep terrain · Open bowls</p>
+                        <a href="https://www.snowbird.com/">Visit Snowbird <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+                <article class="resort-card" id="alta">
+                    <img src="assets/img/guide-alta.jpg" alt="Snow-covered slopes above Alta’s Albion Basin base" loading="lazy">
+                    <div class="card-content">
+                        <p class="eyebrow">Little Cottonwood Canyon</p>
+                        <h3>Alta</h3>
+                        <p>Alta’s ski-only slopes pair the gentle Albion Basin learning area with challenging alpine terrain farther up the mountain.</p>
+                        <p class="terrain">Powder · Alpine bowls</p>
+                        <a href="https://www.alta.com/">Visit Alta <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+                <article class="resort-card" id="brighton">
+                    <img src="assets/img/guide-brighton.jpg" alt="Skier looking down a snowy run at Brighton" loading="lazy">
+                    <div class="card-content">
+                        <p class="eyebrow">Big Cottonwood Canyon</p>
+                        <h3>Brighton</h3>
+                        <p>Brighton welcomes skiers and snowboarders with terrain parks, tree runs, and select trails lit for night riding.</p>
+                        <p class="terrain">Terrain parks · Night riding</p>
+                        <a href="https://www.brightonresort.com/">Visit Brighton <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+                <article class="resort-card" id="solitude">
+                    <img src="assets/img/guide-solitude.jpg" alt="Snowy terrain in Solitude’s Honeycomb Canyon" loading="lazy">
+                    <div class="card-content">
+                        <p class="eyebrow">Big Cottonwood Canyon</p>
+                        <h3>Solitude</h3>
+                        <p>Cruise groomed runs off Moonbeam Express or head for the more demanding terrain in Honeycomb Canyon.</p>
+                        <p class="terrain">Groomers · Canyon terrain</p>
+                        <a href="https://www.solitudemountain.com/">Visit Solitude <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+                <article class="resort-card" id="park-city">
+                    <img src="assets/img/guide-park-city.jpg" alt="Snow-covered slopes at Park City Mountain" loading="lazy">
+                    <div class="card-content">
+                        <p class="eyebrow">Park City</p>
+                        <h3>Park City Mountain</h3>
+                        <p>Explore groomed trails, terrain parks and halfpipes across a mountain with two village bases.</p>
+                        <p class="terrain">Groomers · Parks and pipes</p>
+                        <a href="https://www.parkcitymountain.com/">Visit Park City Mountain <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="comparison-band" id="comparison" aria-labelledby="comparison-title">
+            <div class="wrap section">
+                <div class="section-head">
+                    <h2 id="comparison-title">Resorts at a glance</h2>
+                    <p>Compare terrain, night skiing, and snowboard access before choosing where to go.</p>
+                </div>
+                <div class="table-wrap" role="region" aria-label="Scrollable resort comparison" tabindex="0">
+                    <table aria-label="Utah ski resort comparison">
+                        <thead><tr><th scope="col">Resort</th><th scope="col">Location</th><th scope="col">Terrain highlights</th><th scope="col">Night skiing</th><th scope="col">Snowboarding</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row"><a href="#snowbird">Snowbird</a></th><td>Little Cottonwood Canyon</td><td>Steep pitches and bowls</td><td>No</td><td>Yes</td></tr>
+                        <tr><th scope="row"><a href="#alta">Alta</a></th><td>Little Cottonwood Canyon</td><td>Albion beginner terrain and alpine bowls</td><td>No</td><td>Skiers only</td></tr>
+                        <tr><th scope="row"><a href="#brighton">Brighton</a></th><td>Big Cottonwood Canyon</td><td>Parks, trees and lit runs</td><td>Yes</td><td>Yes</td></tr>
+                        <tr><th scope="row"><a href="#solitude">Solitude</a></th><td>Big Cottonwood Canyon</td><td>Moonbeam groomers and Honeycomb Canyon</td><td>No</td><td>Yes</td></tr>
+                        <tr><th scope="row"><a href="#park-city">Park City Mountain</a></th><td>Park City</td><td>Groomers, terrain parks and halfpipes</td><td>No</td><td>Yes</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="source-note">Sources include the official resort sites above, <a href="https://www.visitutah.com/ski">Visit Utah</a>, <a href="https://www.brightonresort.com/winter-operations/night-riding">Brighton Night Riding</a>, and <a href="https://www.parkcitymountain.com/the-mountain/about-the-mountain/terrain-parks.aspx">Park City terrain parks</a>. Check resort operations for your dates.</p>
+                <a class="button" href="skiapp.html">Try the Resort Finder <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <div class="wrap section field-notes">
+            <section class="panel rankings" aria-labelledby="favorites-title">
+                <h2 id="favorites-title">My Favorite Things About Skiing Utah</h2>
+                <p>My personal ranking of four favorites.</p>
+                <ol>
+                    <li><strong>Alta</strong>
+                        <ul>
+                            <li>My favorite powder days</li>
+                            <li>Long runs and beautiful alpine scenery</li>
+                            <li>A ski-only mountain</li>
+                        </ul>
+                    </li>
+                    <li><strong>Snowbird</strong> for challenging terrain and great snow.</li>
+                    <li><strong>Brighton</strong> for park laps, tree runs, and learning new skills.</li>
+                    <li><strong>Solitude</strong> for exploring Honeycomb Canyon when it’s open.</li>
+                </ol>
+            </section>
+
+            <section class="panel video" aria-labelledby="video-title">
+                <h2 id="video-title">Skiing in Utah</h2>
+                <p>Ski Utah takes a look at how to reach the mountains from Salt Lake City.</p>
+                <div class="video-frame">
+                    <iframe src="https://www.youtube.com/embed/laRQQ2ebl9w?feature=oembed" title="The Ease of Access to Slopes and Snow in Utah by Ski Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <p><a href="https://www.youtube.com/watch?v=laRQQ2ebl9w">Watch on YouTube</a></p>
+            </section>
+        </div>
+
+        <section class="wrap data-section" id="ski-data" aria-labelledby="data-title">
+            <div class="panel">
+                <h2 id="data-title">Utah Snowpack Explorer</h2>
+                <p>Explore historical snow depth across Utah mountain locations from 2015 to 2026.</p>
+                <div class="tableau-frame">
+                    <tableau-viz
+                        id="snowpack-explorer"
+                        src="https://public.tableau.com/views/UtahSnowpackExplorer/UtahMountainsSnowDepth2015-2026"
+                        width="100%"
+                        height="720"
+                        toolbar="bottom"
+                        hide-tabs
+                        aria-label="Interactive historical snow depth across Utah mountain locations, 2015 to 2026">
+                    </tableau-viz>
+                </div>
+                <p><a href="https://public.tableau.com/views/UtahSnowpackExplorer/UtahMountainsSnowDepth2015-2026">Open the interactive chart on Tableau Public</a></p>
+                <p class="source-note"><a href="utah-ski-rankings.csv">Download my personal resort rankings CSV</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-links">
+                <a href="index.html">Professional site</a>
+                <a href="skiapp.html">Resort finder</a>
+                <a href="app.html">Play Daily Diamond</a>
+                <a href="#top">Back to top ↑</a>
+            </div>
+            <details id="photo-credits">
+                <summary>Photography credits</summary>
+                <p>Photos are resized or cropped to fit the layout.</p>
+                <ul>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Snowbird_Ski_and_Summer_Resort%2C_Sandy%2C_United_States_(Unsplash).jpg">Snowbird</a> by Tyson Dudley · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Alta_Albion_Basin_Entrance.jpg">Alta</a> by Sumanch @ Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Skiing_in_Utah_(Unsplash).jpg">Brighton</a> by Tyson Dudley · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Solitude_Mountain_Resort_Honeycomb_Canyon.JPG">Solitude</a> by Baileypalblue · Public domain</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Park_City_Ski_Resort_(6856251934).jpg">Park City Mountain</a> by InSapphoWeTrust · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+                </ul>
+            </details>
+        </div>
+    </footer>
+</body>
+</html>
+

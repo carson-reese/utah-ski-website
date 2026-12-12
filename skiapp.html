@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Utah Ski Resort Finder</title>
+    <style>
+        :root { color-scheme: light; --navy: #0a1c2e; --ink: #142b42; --muted: #465e74; --ice: #edf5fa; --blue: #bce6f8; --line: #cfdeea; }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; background: var(--ice); color: var(--ink); font: 1rem/1.55 system-ui, "Segoe UI", sans-serif; }
+        a { color: #075479; text-underline-offset: .2em; }
+        :focus-visible { outline: 3px solid #217dab; outline-offset: 4px; }
+        .wrap { width: min(70rem, calc(100% - 2rem)); margin-inline: auto; }
+        header { min-height: 20rem; padding: 1.5rem 0 4.25rem; color: white; background: linear-gradient(90deg, #071827f2, #091e30a0), #18374a url("assets/img/guide-alta.jpg") center 48% / cover; }
+        header a { display: inline-block; padding-block: .4rem; color: var(--blue); font-weight: 700; }
+        h1, h2, h3 { margin: 0; line-height: 1.15; }
+        h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+        h1 { max-width: 16ch; margin-top: 1.5rem; font-size: clamp(2.5rem, 7vw, 5.1rem); letter-spacing: -.04em; }
+        h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); }
+        p { margin: .55rem 0 1rem; }
+        main { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: start; gap: 1.25rem; margin-top: -2rem; padding-bottom: 3rem; }
+        .panel { min-width: 0; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: .85rem; background: white; box-shadow: 0 8px 28px #12375414; }
+        fieldset { min-width: 0; margin: 1.1rem 0 0; border: 0; padding: 0; }
+        legend { margin-bottom: .4rem; font-weight: 800; }
+        .options { display: flex; flex-wrap: wrap; gap: .45rem; }
+        .choice { display: flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .38rem .64rem; border: 1px solid #9db4c6; border-radius: .45rem; cursor: pointer; }
+        .choice:has(input:checked) { background: var(--blue); border-color: #19668a; }
+        input { margin: 0; accent-color: #12628b; }
+        button { margin-top: 1.25rem; min-height: 2.75rem; padding: .5rem .95rem; border: 1px solid #9db4c6; border-radius: .45rem; background: white; color: var(--ink); font: inherit; font-weight: 750; cursor: pointer; }
+        button:hover { background: var(--ice); }
+        details { margin-top: 1rem; color: var(--muted); }
+        summary { font-weight: 750; cursor: pointer; }
+        .winner { margin-top: 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: .65rem; }
+        .winner img { display: block; width: 100%; height: clamp(9rem, 20vw, 14rem); object-fit: cover; }
+        .winner-body { background: var(--navy); color: white; padding: 1rem; }
+        .winner-body a { color: var(--blue); font-weight: 750; }
+        .region { margin: 0 0 .35rem; color: var(--blue); font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+        .scoreboard { list-style: none; padding: 0; margin: .9rem 0 0; }
+        .scoreboard li { padding: .65rem 0; border-top: 1px solid var(--line); }
+        .scoreboard li:first-child { border-top: 0; }
+        .score-line { display: flex; justify-content: space-between; gap: .6rem; font-weight: 750; }
+        .score-detail { display: block; margin-top: .2rem; color: var(--muted); }
+        meter { display: block; width: 100%; height: .8rem; margin-top: .25rem; }
+        .photo-credit { margin-bottom: 0; font-size: .85rem; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        @media (max-width: 48rem) { main { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="wrap">
+            <a href="fromscratch.html">← Back to the Utah Ski Guide</a>
+            <h1>Utah Ski Resort Finder</h1>
+            <p>Set your preferences and watch five Wasatch resorts stack up in real time.</p>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="panel" aria-labelledby="preferences-title">
+            <h2 id="preferences-title">Build your ski day</h2>
+            <form id="preferences">
+                <fieldset>
+                    <legend>Skiing or riding ability</legend>
+                    <div class="options">
+                        <label class="choice"><input type="radio" name="ability" value="0"> Beginner</label>
+                        <label class="choice"><input type="radio" name="ability" value="1" checked> Intermediate</label>
+                        <label class="choice"><input type="radio" name="ability" value="2"> Advanced</label>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Preferred terrain</legend>
+                    <div class="options">
+                        <label class="choice"><input type="radio" name="terrain" value="0"> Powder</label>
+                        <label class="choice"><input type="radio" name="terrain" value="1"> Groomers</label>
+                        <label class="choice"><input type="radio" name="terrain" value="2"> Park</label>
+                        <label class="choice"><input type="radio" name="terrain" value="3" checked> Mixed</label>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Day plans</legend>
+                    <div class="options">
+                        <label class="choice"><input type="checkbox" name="night"> Interested in night skiing</label>
+                        <label class="choice"><input type="checkbox" name="snowboard"> Snowboarding required</label>
+                    </div>
+                </fieldset>
+                <button type="reset">Reset preferences</button>
+            </form>
+            <details>
+                <summary>How the score works</summary>
+                <p>Guide ratings award up to 4 points for ability fit and 6 for terrain fit. When you select night skiing, Brighton earns 5 extra points. Alta is removed from the rankings when snowboarding is required. Ties go to the higher terrain score, then alphabetical order. These editorial ratings reflect the terrain described in the <a href="fromscratch.html#comparison">resort comparison</a>.</p>
+            </details>
+            <noscript><p>Enable JavaScript to use the finder, or compare the resorts in the <a href="fromscratch.html#comparison">ski guide</a>.</p></noscript>
+        </section>
+        <section class="panel" aria-labelledby="results-title">
+            <h2 id="results-title">Your resort matches</h2>
+            <p class="visually-hidden" id="announcement" role="status" aria-atomic="true"></p>
+            <div id="winner" class="winner" hidden>
+                <img id="winner-photo" alt="">
+                <div class="winner-body">
+                    <p class="region" id="winner-region"></p>
+                    <h3 id="winner-name"></h3>
+                    <p id="winner-reason"></p>
+                    <a id="winner-link">Visit resort website ↗</a>
+                </div>
+            </div>
+            <ol class="scoreboard" id="scoreboard"></ol>
+            <p class="photo-credit"><a href="fromscratch.html#photo-credits">Photography credits</a></p>
+        </section>
+    </main>
+    <script>
+        const resorts = [
+            {"key":"snowbird","photoAlt":"Snow-covered terrain at Snowbird","name":"Snowbird","region":"Little Cottonwood Canyon","description":"The aerial tram climbs to Hidden Peak, with steep alpine terrain and open bowls for confident skiers and riders.","url":"https://www.snowbird.com/","ability":[1,2,4],"terrain":[6,2,0,3],"night":false,"snowboard":true},
+            {"key":"alta","photoAlt":"Snow-covered slopes above Alta's Albion Basin base","name":"Alta","region":"Little Cottonwood Canyon","description":"Alta’s ski-only slopes pair the gentle Albion Basin learning area with challenging alpine terrain farther up the mountain.","url":"https://www.alta.com/","ability":[2,2,4],"terrain":[6,3,0,3],"night":false,"snowboard":false},
+            {"key":"brighton","photoAlt":"Skier looking down a snowy run at Brighton","name":"Brighton","region":"Big Cottonwood Canyon","description":"Brighton welcomes skiers and snowboarders with terrain parks, tree runs, and select trails lit for night riding.","url":"https://www.brightonresort.com/","ability":[4,3,3],"terrain":[4,3,5,4],"night":true,"snowboard":true},
+            {"key":"solitude","photoAlt":"Snowy terrain in Solitude's Honeycomb Canyon","name":"Solitude","region":"Big Cottonwood Canyon","description":"Cruise groomed runs off Moonbeam Express or head for the more demanding terrain in Honeycomb Canyon.","url":"https://www.solitudemountain.com/","ability":[3,4,3],"terrain":[4,6,1,5],"night":false,"snowboard":true},
+            {"key":"park-city","photoAlt":"Snow-covered slopes at Park City Mountain","name":"Park City Mountain","region":"Park City","description":"Explore groomed trails, terrain parks and halfpipes across a mountain with two village bases.","url":"https://www.parkcitymountain.com/","ability":[3,4,3],"terrain":[3,5,6,6],"night":false,"snowboard":true}
+        ];
+        const terrainNames = ['powder', 'groomers', 'park', 'mixed terrain'];
+        const abilityNames = ['beginner', 'intermediate', 'advanced'];
+        const form = document.getElementById('preferences');
+        const scoreboard = document.getElementById('scoreboard');
+
+        function rankResorts(ability, terrain, wantsNight, requiresSnowboard) {
+            return resorts.filter(resort => !requiresSnowboard || resort.snowboard)
+                .map(resort => {
+                    const abilityPoints = resort.ability[ability];
+                    const terrainPoints = resort.terrain[terrain];
+                    const nightPoints = wantsNight && resort.night ? 5 : 0;
+                    return {
+                        ...resort, abilityPoints, terrainPoints, nightPoints,
+                        score: abilityPoints + terrainPoints + nightPoints
+                    };
+                })
+                .sort((a, b) => b.score - a.score || b.terrainPoints - a.terrainPoints || a.name.localeCompare(b.name));
+        }
+
+        function scoreRow(resort, maximum, wantsNight) {
+            const row = document.createElement('li');
+            const heading = document.createElement('div');
+            const name = document.createElement('span');
+            const score = document.createElement('span');
+            const meter = document.createElement('meter');
+            const detail = document.createElement('small');
+
+            heading.className = 'score-line';
+            name.textContent = resort.name;
+            score.textContent = resort.score + ' / ' + maximum;
+            heading.append(name, score);
+            meter.max = maximum;
+            meter.value = resort.score;
+            meter.setAttribute('aria-label', resort.name + ' match score');
+            detail.className = 'score-detail';
+            detail.textContent = 'Ability ' + resort.abilityPoints + '/4 · Terrain ' + resort.terrainPoints + '/6' +
+                (wantsNight ? ' · Night skiing ' + resort.nightPoints + '/5' : '');
+            row.append(heading, meter, detail);
+            return row;
+        }
+
+        function updateMatches() {
+            const preferences = new FormData(form);
+            const ability = Number(preferences.get('ability'));
+            const terrain = Number(preferences.get('terrain'));
+            const wantsNight = preferences.has('night');
+            const requiresSnowboard = preferences.has('snowboard');
+            const rankings = rankResorts(ability, terrain, wantsNight, requiresSnowboard);
+            const best = rankings[0];
+            const maximum = wantsNight ? 15 : 10;
+            const photo = document.getElementById('winner-photo');
+            const link = document.getElementById('winner-link');
+
+            photo.src = 'assets/img/guide-' + best.key + '.jpg';
+            photo.alt = best.photoAlt;
+            document.getElementById('winner-region').textContent = best.region;
+            document.getElementById('winner-name').textContent = best.name;
+            document.getElementById('winner-reason').textContent = best.description +
+                ' It earned ' + best.abilityPoints + '/4 for ' + abilityNames[ability] +
+                ' ability and ' + best.terrainPoints + '/6 for ' + terrainNames[terrain] + '.' +
+                (best.nightPoints ? ' Its lit trails add 5 night-skiing points.' : '');
+            link.href = best.url;
+            link.textContent = 'Visit ' + best.name + ' ↗';
+            document.getElementById('winner').hidden = false;
+
+            const rows = rankings.map(resort => scoreRow(resort, maximum, wantsNight));
+            if (requiresSnowboard) {
+                const excluded = document.createElement('li');
+                excluded.textContent = 'Alta is excluded because it is ski-only.';
+                rows.push(excluded);
+            }
+            scoreboard.replaceChildren(...rows);
+            document.getElementById('announcement').textContent =
+                'Top match: ' + best.name + ', ' + best.score + ' out of ' + maximum + '.' +
+                (requiresSnowboard ? ' Alta is excluded because it is ski-only.' : '');
+        }
+
+        form.addEventListener('change', updateMatches);
+        form.addEventListener('reset', () => requestAnimationFrame(updateMatches));
+        updateMatches();
+    </script>
+</body>
+</html>
